@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": " homebridge -I -D -U ./config/ -P ./"
+    "dev": "homebridge -I -D -U ./config/ -P ./"
   },
   "keywords": [
     "homebridge",
@@ -16,14 +16,17 @@
   "license": "MIT",
   "homepage": "https://github.com/jubepue/homebridge-petkit",
   "engines": {
-    "node": ">=14.0.0",
-    "homebridge": ">=0.2.0"
+    "node": "^22.20.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
   },
   "dependencies": {
     "axios": "^0.21.1",
     "qs": "^6.11.0",
     "crypto-js": "^4.0.0",
     "uuid": "^8.3.2"
+  },
+  "devDependencies": {
+    "homebridge": "^2.0.0"
   },
   "repository": {
     "type": "git",

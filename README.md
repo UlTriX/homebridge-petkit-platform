@@ -27,16 +27,16 @@ Homebridge custom plugin for controlling all your Petkit devices in HomeKit.
 
 ## Set up the development environment
 
-```
-—-VSCode
-—-engines
-    "node": “>=0.12.0”
-    "homebridge": ">=0.2.0"
-—-dependencies
-    "axios": “^0.21.1",
-    "crypto-js": “^4.0.0”, 
-    "uuid": "^8.3.2",
-    "qs": "^6.11.0"
+The plugin supports Homebridge 2.x and Homebridge 1.8 or later on Node.js
+22.20+, 24.x, or 26.x. Existing `PetkitPlatform` configuration works with
+Homebridge 2. See the [Homebridge 2 upgrade guide](https://github.com/homebridge/homebridge/wiki/Updating-To-Homebridge-v2.0).
+
+Configure your Petkit account in `config/config.json`, then install the project
+dependencies and start the local Homebridge 2 instance.
+
+```sh
+npm install
+npm run dev
 ```
 
 ## Feedback

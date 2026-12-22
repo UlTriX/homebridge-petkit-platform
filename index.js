@@ -4,17 +4,11 @@ const PetkitListener = require("./lib/petkitlistener");
 
 const LogUtil = require('./util/logutil');
 
-var Accessory, Service, Characteristic;
-
 const pluginName = 'homebridge-petkit-platform';
 const platformName = 'PetkitPlatform';
 
 module.exports = function (homebridge) {
-  Accessory = homebridge.platformAccessory;
-  Service = homebridge.hap.Service;
-  Characteristic = homebridge.hap.Characteristic;
-  // registerAccessory' three parameters is plugin-name, accessory-name, constructor-name
-  homebridge.registerPlatform(pluginName, platformName, PetkitPlatform, true);
+  homebridge.registerPlatform(pluginName, platformName, PetkitPlatform);
 }
 
 class PetkitPlatform {
@@ -143,15 +137,6 @@ class PetkitPlatform {
   // Developer can configure accessory at here (like setup event handler).
   // Update current value.
   configureAccessory(accessory) {
-    // this.log("Configuring cached accessory [%s]", accessory.displayName, accessory.context.deviceId, accessory.UUID);
-    // Set the accessory to reachable if plugin can currently process the accessory,
-    // otherwise set to false and update the reachability later by invoking
-    // accessory.updateReachability()
-    accessory.reachable = true;
-    accessory.on('identify', function (paired, callback) {
-      // this.log.debug('[IDENTIFY][%s]', accessory.displayName);
-      callback();
-    });
     this.accessories.set(accessory.UUID, accessory);
   }
 
